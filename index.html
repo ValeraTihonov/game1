@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+  <p>угадай число от 1 до 10<p>
+</head>
+<body>
+  <div class="game">
+    <br><br>
+   <input id="userGuess" type="number" placeholder="Введи число">
+    <br><br>
+    <button id="checkBtn" onclick="checkGuess()">Проверить</button> <button onclick="newGame()">Новая игра</button>
+    <br><br>
+    <p id="message"></p>
+    </div>
+    <script>
+            let secretNumber
+       function newGame() {
+       secretNumber = Math.floor(Math.random() * 10) + 1;// загадать число
+            document.getElementById('message').innerHTML = "";// очистить сообщение
+       document.getElementById('checkBtn').disabled = false;// разблокировать кнопку проверки
+            document.getElementById('userGuess').value = "";// очистить поле ввода
+        }
+        
+        function checkGuess() {
+            let guess = parseInt(document.getElementById('userGuess').value);// получить число из поля
+            let msg = document.getElementById('message');
+        if (guess === secretNumber){
+          msg.innerHTML = "Поздравляю! Ты угадал!"// сравнить с secretNumber
+            // показать подсказку
+            document.getElementById('checkBtn').disabled = true;// если угадал - заблокировать кнопку
+        } 
+           else if (guess < secretNumber){
+             msg.innerHTML = "Больше!";} 
+        else {
+          msg.innerHTML = "Меньше!";
+             document.getElementById('checkBtn').disabled = false;
+        } 
+           
+        }
+      // запускаем новую игру при загрузке
+        newGame();
+    </script>
+    
+  </body>
+</html>
